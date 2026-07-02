@@ -1,0 +1,25 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "3000:3000"
+    environment:
+      MONGO_URI : mongodb://database:27017/mydbs
+      REDIS_HOST: cache
+      REDIS_PORT: 6379
+    
+    depends_on:
+      - database
+  
+  database:
+    image: mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  cache:
+    image: redis
+
+volumes:
+  mongo-data:
